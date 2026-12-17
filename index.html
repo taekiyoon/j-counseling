@@ -591,6 +591,25 @@
       color: var(--text-muted);
     }
 
+    .info-sub a {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .info-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      vertical-align: 1px;
+    }
+
     /* Footer */
     footer {
       margin-top: 40px;
@@ -915,6 +934,11 @@
               <span class="info-label">대중교통</span>
               <span class="info-value">원일로 중앙시장 정류장 도보 1분</span>
               <span class="info-sub">강원감영 정류장 도보 2분 거리</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">주차 안내<span class="info-badge">무료 이용</span></span>
+              <span class="info-value">건물 뒷편 공간주차장 무료 이용</span>
+              <span class="info-sub">강원 원주시 무실로12번길 21 · <a href="https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EC%9B%90%EC%A3%BC%EC%8B%9C%20%EB%AC%B4%EC%8B%A4%EB%A1%9C12%EB%B2%88%EA%B8%B8%2021%20%EA%B3%B5%EA%B0%84%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener noreferrer">지도 보기</a></span>
             </div>
             <div class="info-row">
               <a href="https://map.naver.com/p/search/%EC%9B%90%EC%A3%BC%20J%EC%8B%AC%EB%A6%AC%EC%83%81%EB%8B%B4%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
