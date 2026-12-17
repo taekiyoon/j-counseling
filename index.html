@@ -177,28 +177,13 @@
     }
 
     .hero-card {
-      background-color: var(--surface);
-      background-image: radial-gradient(620px 340px at 100% 0%, color-mix(in srgb, var(--accent-soft) 85%, transparent), transparent 72%);
-      background-repeat: no-repeat;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: clamp(24px, 4vw, 48px);
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      bottom: -140px;
-      left: -120px;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: var(--bg-warm);
-      opacity: 0.7;
-      pointer-events: none;
     }
 
     .hero-grid {
