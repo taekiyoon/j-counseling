@@ -63,6 +63,8 @@
     body {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(1200px 520px at 50% -12%, color-mix(in srgb, var(--bg-warm) 85%, transparent), transparent);
+      background-repeat: no-repeat;
       color: var(--text);
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
@@ -88,7 +90,7 @@
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -187,13 +189,13 @@
     .hero-card::before {
       content: "";
       position: absolute;
-      top: -120px;
-      right: -90px;
-      width: 340px;
-      height: 340px;
+      top: -170px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
       border-radius: 50%;
       background: var(--accent-soft);
-      opacity: 0.55;
+      opacity: 0.42;
       pointer-events: none;
     }
 
@@ -268,7 +270,7 @@
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 20px;
+      border-radius: 22px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-lift);
       background: var(--surface-soft);
