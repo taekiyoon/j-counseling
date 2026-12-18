@@ -911,6 +911,482 @@
       vertical-align: 1px;
     }
 
+    /* Self-check */
+    .sc-card {
+      padding: clamp(20px, 3.4vw, 34px);
+    }
+
+    .sc-progress-wrap {
+      margin-bottom: 22px;
+    }
+
+    .sc-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .sc-progress-count {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sc-progress {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .sc-progress-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .sc-step {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      display: none;
+    }
+
+    .sc-step.is-active {
+      display: block;
+      animation: sc-in 0.28s ease;
+    }
+
+    @keyframes sc-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .sc-legend {
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 0;
+      font-weight: inherit;
+    }
+
+    .sc-legend-inner {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sc-step-badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 40px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .sc-step-name {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .sc-step-name span {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .sc-card .sc-question {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(1.04rem, 2.2vw, 1.18rem);
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .sc-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sc-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.45;
+      transition: border-color 0.2s, background 0.2s, transform 0.12s;
+    }
+
+    .sc-option:hover {
+      border-color: var(--accent);
+    }
+
+    .sc-option:active {
+      transform: scale(0.99);
+    }
+
+    .sc-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .sc-dot {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--text-muted) 45%, var(--border));
+      background: var(--surface);
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .sc-option input:checked + .sc-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: inset 0 0 0 3px var(--surface);
+    }
+
+    .sc-option input:focus-visible + .sc-dot {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sc-option-text {
+      flex: 1;
+    }
+
+    .sc-option-score {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sc-option:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sc-option:has(input:checked) .sc-option-text {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      min-height: 30px;
+    }
+
+    .sc-back {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: none;
+      padding: 6px 2px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .sc-back:hover {
+      color: var(--accent);
+    }
+
+    .sc-back[hidden] {
+      display: none;
+    }
+
+    .sc-foot-hint {
+      margin-left: auto;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .sc-result {
+      display: none;
+    }
+
+    .sc-result.is-active {
+      display: block;
+      animation: sc-in 0.32s ease;
+    }
+
+    .sc-band {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 14px;
+    }
+
+    .sc-band--green {
+      border-color: color-mix(in srgb, #2f7d52 38%, var(--border));
+      background: color-mix(in srgb, #2f7d52 10%, var(--surface));
+    }
+
+    .sc-band--yellow {
+      border-color: color-mix(in srgb, #b5841f 40%, var(--border));
+      background: color-mix(in srgb, #d9a53a 14%, var(--surface));
+    }
+
+    .sc-band--red {
+      border-color: color-mix(in srgb, #b5524a 38%, var(--border));
+      background: color-mix(in srgb, #b5524a 10%, var(--surface));
+    }
+
+    .sc-band-main {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .sc-band-title {
+      display: block;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(1.08rem, 2.4vw, 1.24rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    .sc-band-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .sc-score {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      line-height: 1.25;
+    }
+
+    .sc-score span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .sc-score strong {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sc-score small {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sc-analysis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sc-analysis-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--surface-soft);
+    }
+
+    .sc-analysis-card.is-strength {
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+      background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface));
+    }
+
+    .sc-analysis-label {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .sc-analysis-card.is-growth .sc-analysis-label {
+      color: var(--clay);
+    }
+
+    .sc-card .sc-analysis-title {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .sc-card .sc-analysis-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .sc-card .sc-tip {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed color-mix(in srgb, var(--clay) 50%, var(--border));
+      background: var(--surface);
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .sc-tip strong {
+      color: var(--clay);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .sc-scores {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sc-scores li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sc-scores b {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .sc-booking {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sc-card .sc-booking-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .sc-booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sc-booking-actions .btn {
+      flex: 1 1 180px;
+    }
+
+    .sc-card .sc-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sc-result-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .sc-options {
+        grid-template-columns: 1fr;
+      }
+      .sc-analysis {
+        grid-template-columns: 1fr;
+      }
+      .sc-band {
+        align-items: flex-start;
+      }
+      .sc-score {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .sc-booking-actions .btn {
+        flex-basis: 100%;
+      }
+      .sc-result-foot .btn {
+        width: 100%;
+      }
+      .sc-option {
+        padding: 12px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sc-step.is-active,
+      .sc-result.is-active {
+        animation: none;
+      }
+      .sc-progress-fill {
+        transition: none;
+      }
+    }
+
     /* Footer */
     footer {
       margin-top: 40px;
@@ -1024,6 +1500,7 @@
       <nav aria-label="주요 메뉴">
         <a href="#services">상담 분야</a>
         <a href="#process">진행 순서</a>
+        <a href="#self-check">자가진단</a>
         <a href="#tour">센터 둘러보기</a>
         <a href="#resources">자료실</a>
         <a href="#faq">자주 묻는 질문</a>
@@ -1150,6 +1627,311 @@
         </li>
       </ol>
       <p class="process-note">예약 문의 <a href="tel:033-766-7001">033-766-7001</a> · 상담 중에는 전화를 바로 받지 못할 수 있으며, 부재 시 확인 후 연락드립니다.</p>
+    </section>
+
+    <section id="self-check" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker">SELF CHECK</div>
+        <h2 class="section-title">3분 감정·행동 자가진단</h2>
+        <p class="section-desc">J심리상담센터만의 5set 6save(Signal~Save) 흐름으로 나의 감정 조절 패턴을 가볍게 점검해 보세요.</p>
+      </div>
+
+      <div class="card sc-card" id="selfCheck">
+        <div class="sc-progress-wrap">
+          <div class="sc-progress-top">
+            <span>진행률</span>
+            <span class="sc-progress-count" id="scProgressCount">0 / 6</span>
+          </div>
+          <div class="sc-progress" id="scProgressBar" role="progressbar" aria-label="자가진단 진행률" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+            <span class="sc-progress-fill" id="scProgressFill"></span>
+          </div>
+        </div>
+
+        <form id="scForm" novalidate>
+          <fieldset class="sc-step is-active" data-step="0">
+            <legend class="sc-legend">
+              <span class="sc-legend-inner">
+                <span class="sc-step-badge">1 / 6</span>
+                <span class="sc-step-name">Signal <span>(신호 인식)</span></span>
+              </span>
+            </legend>
+            <p class="sc-question">감정이 폭발하거나 크게 흔들리기 직전, 심장 박동·어깨 힘 들어감·얼굴 열감 같은 몸의 경고 신호를 알아차리는 편인가요?</p>
+            <div class="sc-options">
+              <label class="sc-option">
+                <input type="radio" name="q1" value="1">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">거의 안 돼요 (힘들어요)</span>
+                <span class="sc-option-score">1점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q1" value="2">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">가끔 돼요</span>
+                <span class="sc-option-score">2점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q1" value="3">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">대체로 돼요</span>
+                <span class="sc-option-score">3점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q1" value="4">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">잘 되는 편이에요</span>
+                <span class="sc-option-score">4점</span>
+              </label>
+            </div>
+            <div class="sc-foot">
+              <button type="button" class="sc-back" data-back hidden>← 이전 문항</button>
+              <span class="sc-foot-hint">답을 고르면 다음 문항으로 넘어가요</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="sc-step" data-step="1">
+            <legend class="sc-legend">
+              <span class="sc-legend-inner">
+                <span class="sc-step-badge">2 / 6</span>
+                <span class="sc-step-name">Stop <span>(멈춤)</span></span>
+              </span>
+            </legend>
+            <p class="sc-question">화가 나거나 충동적인 말이 목까지 올라왔을 때, 내뱉기 전에 속으로 "잠깐만" 하고 한 번 멈출 수 있나요?</p>
+            <div class="sc-options">
+              <label class="sc-option">
+                <input type="radio" name="q2" value="1">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">거의 안 돼요 (힘들어요)</span>
+                <span class="sc-option-score">1점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q2" value="2">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">가끔 돼요</span>
+                <span class="sc-option-score">2점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q2" value="3">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">대체로 돼요</span>
+                <span class="sc-option-score">3점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q2" value="4">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">잘 되는 편이에요</span>
+                <span class="sc-option-score">4점</span>
+              </label>
+            </div>
+            <div class="sc-foot">
+              <button type="button" class="sc-back" data-back hidden>← 이전 문항</button>
+              <span class="sc-foot-hint">답을 고르면 다음 문항으로 넘어가요</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="sc-step" data-step="2">
+            <legend class="sc-legend">
+              <span class="sc-legend-inner">
+                <span class="sc-step-badge">3 / 6</span>
+                <span class="sc-step-name">Slow <span>(이완 및 진정)</span></span>
+              </span>
+            </legend>
+            <p class="sc-question">스트레스나 흥분이 올라왔을 때, 깊은 호흡(예: 4초 들이마시고 4초 멈추고 6초 내쉬기) 등으로 몸과 마음을 가라앉힐 수 있나요?</p>
+            <div class="sc-options">
+              <label class="sc-option">
+                <input type="radio" name="q3" value="1">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">거의 안 돼요 (힘들어요)</span>
+                <span class="sc-option-score">1점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q3" value="2">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">가끔 돼요</span>
+                <span class="sc-option-score">2점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q3" value="3">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">대체로 돼요</span>
+                <span class="sc-option-score">3점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q3" value="4">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">잘 되는 편이에요</span>
+                <span class="sc-option-score">4점</span>
+              </label>
+            </div>
+            <div class="sc-foot">
+              <button type="button" class="sc-back" data-back hidden>← 이전 문항</button>
+              <span class="sc-foot-hint">답을 고르면 다음 문항으로 넘어가요</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="sc-step" data-step="3">
+            <legend class="sc-legend">
+              <span class="sc-legend-inner">
+                <span class="sc-step-badge">4 / 6</span>
+                <span class="sc-step-name">See <span>(관찰 및 파악)</span></span>
+              </span>
+            </legend>
+            <p class="sc-question">갈등이나 힘든 상황에서 내 감정에만 휩쓸리지 않고, 한 걸음 물러나 "지금 무슨 일이 일어났지?" 하고 객관적으로 바라볼 수 있나요?</p>
+            <div class="sc-options">
+              <label class="sc-option">
+                <input type="radio" name="q4" value="1">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">거의 안 돼요 (힘들어요)</span>
+                <span class="sc-option-score">1점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q4" value="2">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">가끔 돼요</span>
+                <span class="sc-option-score">2점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q4" value="3">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">대체로 돼요</span>
+                <span class="sc-option-score">3점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q4" value="4">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">잘 되는 편이에요</span>
+                <span class="sc-option-score">4점</span>
+              </label>
+            </div>
+            <div class="sc-foot">
+              <button type="button" class="sc-back" data-back hidden>← 이전 문항</button>
+              <span class="sc-foot-hint">답을 고르면 다음 문항으로 넘어가요</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="sc-step" data-step="4">
+            <legend class="sc-legend">
+              <span class="sc-legend-inner">
+                <span class="sc-step-badge">5 / 6</span>
+                <span class="sc-step-name">Say <span>(표현 및 실행)</span></span>
+              </span>
+            </legend>
+            <p class="sc-question">속상하거나 부담스러운 마음을 꾹 참거나 화로 터뜨리지 않고, "나는 이런 점이 힘들어요"처럼 차분하게 말로 표현할 수 있나요?</p>
+            <div class="sc-options">
+              <label class="sc-option">
+                <input type="radio" name="q5" value="1">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">거의 안 돼요 (힘들어요)</span>
+                <span class="sc-option-score">1점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q5" value="2">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">가끔 돼요</span>
+                <span class="sc-option-score">2점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q5" value="3">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">대체로 돼요</span>
+                <span class="sc-option-score">3점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q5" value="4">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">잘 되는 편이에요</span>
+                <span class="sc-option-score">4점</span>
+              </label>
+            </div>
+            <div class="sc-foot">
+              <button type="button" class="sc-back" data-back hidden>← 이전 문항</button>
+              <span class="sc-foot-hint">답을 고르면 다음 문항으로 넘어가요</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="sc-step" data-step="5">
+            <legend class="sc-legend">
+              <span class="sc-legend-inner">
+                <span class="sc-step-badge">6 / 6</span>
+                <span class="sc-step-name">Save <span>(기록 및 저장)</span></span>
+              </span>
+            </legend>
+            <p class="sc-question">힘든 상황이 지나간 뒤, 왜 그랬는지·다음엔 어떻게 하면 좋을지 마음속이나 노트에 정리해 두는 편인가요?</p>
+            <div class="sc-options">
+              <label class="sc-option">
+                <input type="radio" name="q6" value="1">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">거의 안 돼요 (힘들어요)</span>
+                <span class="sc-option-score">1점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q6" value="2">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">가끔 돼요</span>
+                <span class="sc-option-score">2점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q6" value="3">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">대체로 돼요</span>
+                <span class="sc-option-score">3점</span>
+              </label>
+              <label class="sc-option">
+                <input type="radio" name="q6" value="4">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-option-text">잘 되는 편이에요</span>
+                <span class="sc-option-score">4점</span>
+              </label>
+            </div>
+            <div class="sc-foot">
+              <button type="button" class="sc-back" data-back hidden>← 이전 문항</button>
+              <span class="sc-foot-hint">마지막 문항이에요. 답을 고르면 결과가 바로 나와요</span>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="sc-result" id="scResult" aria-live="polite">
+          <div class="sc-band" id="scBand">
+            <div class="sc-band-main">
+              <span class="sc-band-title" id="scBandTitle"></span>
+              <span class="sc-band-desc" id="scBandDesc"></span>
+            </div>
+            <div class="sc-score">
+              <span>총점</span>
+              <strong id="scTotal">0</strong><small> / 24점</small>
+            </div>
+          </div>
+
+          <div class="sc-analysis">
+            <div class="sc-analysis-card is-strength">
+              <span class="sc-analysis-label">강점 단계</span>
+              <h3 class="sc-analysis-title" id="scStrengthTitle"></h3>
+              <p class="sc-analysis-desc" id="scStrengthDesc"></p>
+            </div>
+            <div class="sc-analysis-card is-growth">
+              <span class="sc-analysis-label">보완이 필요한 단계</span>
+              <h3 class="sc-analysis-title" id="scGrowthTitle"></h3>
+              <p class="sc-analysis-desc" id="scGrowthDesc"></p>
+              <p class="sc-tip" id="scTip"></p>
+            </div>
+          </div>
+
+          <ul class="sc-scores" id="scScores" aria-label="단계별 점수"></ul>
+
+          <div class="sc-booking">
+            <p class="sc-booking-title">혼자 정리하기 어렵다면, 전문가와 함께 살펴볼 수 있어요</p>
+            <div class="sc-booking-actions">
+              <a href="https://booking.naver.com/booking/13/bizes/962433/items/5254567" target="_blank" rel="noopener noreferrer" class="btn btn-primary">네이버 예약</a>
+              <a href="https://booking.kakao.com/detail/ticket/657915" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">카카오톡 예약</a>
+              <a href="tel:033-766-7001" class="btn btn-secondary">전화 문의 033-766-7001</a>
+            </div>
+            <p class="sc-note">※ 본 자가진단은 의학적 진단이 아니며, 평소 감정·행동 조절 습관을 돌아보는 참고용 체크입니다.</p>
+          </div>
+
+          <div class="sc-result-foot">
+            <button type="button" class="btn btn-secondary" id="scRestart">다시 하기</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="tour" class="reveal">
@@ -1832,6 +2614,310 @@
           paint(current + (dx < 0 ? 1 : -1));
         }
       }, { passive: true });
+    })();
+
+    (function () {
+      var root = document.getElementById('selfCheck');
+      if (!root) return;
+      var section = document.getElementById('self-check');
+      var form = document.getElementById('scForm');
+      var steps = Array.prototype.slice.call(root.querySelectorAll('.sc-step'));
+      var progBar = document.getElementById('scProgressBar');
+      var progFill = document.getElementById('scProgressFill');
+      var progCount = document.getElementById('scProgressCount');
+      var result = document.getElementById('scResult');
+      var restartBtn = document.getElementById('scRestart');
+      var bandEl = document.getElementById('scBand');
+      var bandTitle = document.getElementById('scBandTitle');
+      var bandDesc = document.getElementById('scBandDesc');
+      var totalEl = document.getElementById('scTotal');
+      var strengthTitle = document.getElementById('scStrengthTitle');
+      var strengthDesc = document.getElementById('scStrengthDesc');
+      var growthTitle = document.getElementById('scGrowthTitle');
+      var growthDesc = document.getElementById('scGrowthDesc');
+      var tipEl = document.getElementById('scTip');
+      var scoresEl = document.getElementById('scScores');
+      var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      var stages = [
+        {
+          label: 'Signal (신호 인식)',
+          short: 'Signal',
+          strength: '감정이 커지기 전에 몸이 보내는 경고 신호를 먼저 알아차리는 편이에요.',
+          growth: '감정이 터지기 전에는 몸이 먼저 신호를 보냅니다. 심장 박동·어깨 힘·얼굴 열감에 잠깐 주의를 기울여 보세요.',
+          tip: '하루 두세 번, 10초 동안 어깨 힘과 호흡, 얼굴 열감을 살펴보세요.'
+        },
+        {
+          label: 'Stop (멈춤)',
+          short: 'Stop',
+          strength: '충동적인 말이 목까지 올라와도 내뱉기 전에 한 번 멈출 수 있어요.',
+          growth: '화가 치밀어 오를 때 한 박자 멈추는 연습이 필요해 보여요.',
+          tip: '말하기 전에 속으로 "잠깐만" 하고 셋을 세며 숨을 한 번 내쉬어 보세요.'
+        },
+        {
+          label: 'Slow (이완 및 진정)',
+          short: 'Slow',
+          strength: '깊은 호흡으로 스스로 몸과 마음을 가라앉히는 힘이 있어요.',
+          growth: '흥분이 올라왔을 때 몸을 진정시키는 호흡법을 익혀 보면 좋겠어요.',
+          tip: '4초 들이마시고 · 4초 멈추고 · 6초 내쉬는 4-4-6 심호흡을 3~4회 해 보세요.'
+        },
+        {
+          label: 'See (관찰 및 파악)',
+          short: 'See',
+          strength: '힘든 상황에서 한 걸음 물러나 객관적으로 바라보는 힘이 있어요.',
+          growth: '감정에 휩쓸리기 전에 상황을 한 걸음 멀리서 살펴보는 연습이 필요해 보여요.',
+          tip: '"지금 무슨 일이 일어났지?"라고 스스로에게 묻고, 상황과 내 감정을 나누어 적어 보세요.'
+        },
+        {
+          label: 'Say (표현 및 실행)',
+          short: 'Say',
+          strength: '힘든 마음을 참거나 화로 터뜨리지 않고 차분하게 말로 표현할 수 있어요.',
+          growth: '속상하거나 부담스러운 마음을 차분하게 말로 꺼내는 연습이 필요해 보여요.',
+          tip: '"나는 ~할 때 ~하게 느껴요, ~해 주면 좋겠어요"처럼 나-전달법으로 말해 보세요.'
+        },
+        {
+          label: 'Save (기록 및 저장)',
+          short: 'Save',
+          strength: '힘든 상황이 지나간 뒤 돌아보고 기록으로 남기는 습관이 있어요.',
+          growth: '힘든 일이 지나간 뒤 원인과 다음 대처를 정리해 두면 큰 도움이 됩니다.',
+          tip: '하루 끝에 오늘의 감정 한 줄 메모 — "왜 그랬을까, 다음엔 어떻게?"를 적어 보세요.'
+        }
+      ];
+
+      var bands = [
+        {
+          min: 19,
+          cls: 'sc-band--green',
+          title: '🟢 초록불 (안정적인 조절 흐름)',
+          desc: '지금은 감정을 알아차리고 가라앉히는 흐름이 안정적으로 자리 잡고 있어요. 지금의 좋은 습관을 이어 가 보세요.'
+        },
+        {
+          min: 13,
+          cls: 'sc-band--yellow',
+          title: '🟡 노란불 (감정 신호에 주의가 필요한 시기)',
+          desc: '감정 신호에 조금 더 주의를 기울이면 좋은 시기예요. 보완이 필요한 단계의 팁부터 하나씩 실천해 보세요.'
+        },
+        {
+          min: 6,
+          cls: 'sc-band--red',
+          title: '🔴 빨간불 (혼자 버티기엔 지쳐 있을 수 있어요)',
+          desc: '혼자 버티기엔 지쳐 있을 수 있어요. 스스로를 탓하기보다 아래 팁을 가볍게 시도해 보고, 필요하면 상담의 도움을 받아 보세요.'
+        }
+      ];
+
+      var currentStep = 0;
+      var advanceTimer = null;
+
+      function answerValue(i) {
+        var input = form.querySelector('input[name="q' + (i + 1) + '"]:checked');
+        return input ? parseInt(input.value, 10) : 0;
+      }
+
+      function answeredCount() {
+        var n = 0;
+        for (var i = 0; i < stages.length; i++) {
+          if (answerValue(i)) n++;
+        }
+        return n;
+      }
+
+      function updateProgress() {
+        var count = answeredCount();
+        var total = stages.length;
+        var pct = total ? Math.round(count / total * 100) : 0;
+        progFill.style.width = pct + '%';
+        progCount.textContent = count + ' / ' + total;
+        progBar.setAttribute('aria-valuenow', String(count));
+      }
+
+      function showStep(i) {
+        if (i < 0) i = 0;
+        if (i > steps.length - 1) i = steps.length - 1;
+        currentStep = i;
+        steps.forEach(function (step, idx) {
+          var active = idx === i;
+          step.classList.toggle('is-active', active);
+          var back = step.querySelector('[data-back]');
+          if (back) back.hidden = (i === 0);
+        });
+        var activeStep = steps[i];
+        if (!activeStep) return;
+        var target = activeStep.querySelector('input:checked') || activeStep.querySelector('input');
+        if (target) {
+          try { target.focus({ preventScroll: true }); }
+          catch (err) { try { target.focus(); } catch (err2) {} }
+        }
+      }
+
+      function nextUnanswered(afterIndex) {
+        for (var i = afterIndex + 1; i < stages.length; i++) {
+          if (!answerValue(i)) return i;
+        }
+        for (var j = 0; j < stages.length; j++) {
+          if (!answerValue(j)) return j;
+        }
+        return -1;
+      }
+
+      function scrollToCheck() {
+        if (!section) return;
+        var rect = section.getBoundingClientRect();
+        if (rect.top < 70) {
+          try { section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+          catch (err) { section.scrollIntoView(); }
+        }
+      }
+
+      function setTip(text) {
+        tipEl.textContent = '';
+        if (!text) {
+          tipEl.hidden = true;
+          return;
+        }
+        tipEl.hidden = false;
+        var strong = document.createElement('strong');
+        strong.textContent = '오늘의 팁';
+        tipEl.appendChild(strong);
+        tipEl.appendChild(document.createTextNode(text));
+      }
+
+      function bandFor(total) {
+        for (var i = 0; i < bands.length; i++) {
+          if (total >= bands[i].min) return bands[i];
+        }
+        return bands[bands.length - 1];
+      }
+
+      function scheduleAdvance(input) {
+        if (advanceTimer) clearTimeout(advanceTimer);
+        var idx = parseInt(input.name.slice(1), 10) - 1;
+        if (isNaN(idx) || idx < 0) return;
+        advanceTimer = setTimeout(function () {
+          advanceTimer = null;
+          if (answeredCount() === stages.length) {
+            showResult();
+          } else {
+            var next = nextUnanswered(idx);
+            if (next !== -1) showStep(next);
+          }
+        }, reduceMotion ? 0 : 240);
+      }
+
+      function showResult() {
+        var answers = [];
+        for (var i = 0; i < stages.length; i++) {
+          var v = answerValue(i);
+          if (!v) { showStep(i); return; }
+          answers.push(v);
+        }
+        updateProgress();
+
+        var total = 0;
+        for (var t = 0; t < answers.length; t++) total += answers[t];
+        var band = bandFor(total);
+        bandEl.className = 'sc-band ' + band.cls;
+        bandTitle.textContent = band.title;
+        bandDesc.textContent = band.desc;
+        totalEl.textContent = String(total);
+
+        var maxScore = Math.max.apply(null, answers);
+        var minScore = Math.min.apply(null, answers);
+        var maxIdx = [];
+        var minIdx = [];
+        for (var k = 0; k < answers.length; k++) {
+          if (answers[k] === maxScore) maxIdx.push(k);
+          if (answers[k] === minScore) minIdx.push(k);
+        }
+
+        if (maxScore === minScore) {
+          if (maxScore >= 4) {
+            strengthTitle.textContent = '여섯 단계가 고르게 잘 되고 있어요';
+            strengthDesc.textContent = "여섯 단계 모두 '잘 되는 편이에요'로 고르게 나타났어요. 지금의 좋은 습관을 이어 가 보세요.";
+            growthTitle.textContent = '보완이 필요한 단계 없음';
+            growthDesc.textContent = '여섯 단계 모두 안정적으로 잘 되고 있어요. 힘든 날에도 이 체크로 스스로를 돌아보는 습관을 이어 가 보세요.';
+            setTip('');
+          } else {
+            var levelText = maxScore === 3 ? "'대체로 돼요'" : (maxScore === 2 ? "'가끔 돼요'" : "'거의 안 돼요 (힘들어요)'");
+            strengthTitle.textContent = '여섯 단계가 고르게 나타났어요';
+            strengthDesc.textContent = '여섯 단계 모두 ' + levelText + '로 고르게 나타났어요.';
+            growthTitle.textContent = stages[0].label;
+            growthDesc.textContent = stages[0].growth;
+            setTip(stages[0].tip);
+          }
+        } else {
+          var maxLabels = maxIdx.map(function (n) { return stages[n].label; });
+          var minLabels = minIdx.map(function (n) { return stages[n].label; });
+          strengthTitle.textContent = maxLabels.join(' · ');
+          strengthDesc.textContent = maxIdx.length === 1
+            ? stages[maxIdx[0]].strength
+            : '여러 단계에서 강점이 고르게 나타났어요. 지금의 좋은 습관을 그대로 이어 가 보세요.';
+          growthTitle.textContent = minLabels.join(' · ');
+          growthDesc.textContent = minIdx.length === 1
+            ? stages[minIdx[0]].growth
+            : '여러 단계가 조금씩 보완이 필요해 보여요. 아래 팁부터 하나씩 가볍게 시도해 보세요.';
+          setTip(minIdx.map(function (n) { return stages[n].tip; }).join(' '));
+        }
+
+        scoresEl.textContent = '';
+        for (var s = 0; s < answers.length; s++) {
+          var li = document.createElement('li');
+          var nameEl = document.createElement('span');
+          nameEl.textContent = stages[s].short;
+          var scoreEl = document.createElement('b');
+          scoreEl.textContent = answers[s] + '점';
+          li.appendChild(nameEl);
+          li.appendChild(scoreEl);
+          scoresEl.appendChild(li);
+        }
+
+        form.hidden = true;
+        result.classList.add('is-active');
+        scrollToCheck();
+      }
+
+      function restart() {
+        if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+        form.reset();
+        form.hidden = false;
+        result.classList.remove('is-active');
+        bandEl.className = 'sc-band';
+        updateProgress();
+        showStep(0);
+        scrollToCheck();
+      }
+
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      form.addEventListener('change', function (e) {
+        var input = e.target;
+        if (!input || input.type !== 'radio' || !/^q[1-6]$/.test(input.name)) return;
+        updateProgress();
+        scheduleAdvance(input);
+      });
+
+      form.addEventListener('click', function (e) {
+        var option = e.target && e.target.closest ? e.target.closest('.sc-option') : null;
+        if (!option) return;
+        var input = option.querySelector('input[type="radio"]');
+        if (!input) return;
+        setTimeout(function () {
+          if (input.checked && !advanceTimer) {
+            updateProgress();
+            scheduleAdvance(input);
+          }
+        }, 0);
+      });
+
+      root.addEventListener('click', function (e) {
+        var back = e.target && e.target.closest ? e.target.closest('[data-back]') : null;
+        if (!back) return;
+        if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+        showStep(Math.max(0, currentStep - 1));
+      });
+
+      restartBtn.addEventListener('click', restart);
+
+      updateProgress();
     })();
   </script>
 </body>
